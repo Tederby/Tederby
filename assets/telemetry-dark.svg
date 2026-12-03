@@ -40,7 +40,7 @@
 
   <!-- Column 01.B: Activity / Contributions -->
   <text x="234" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#8E8E93">01.B  CONTRIBUTIONS</text>
-  <text x="234" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#FAFAFA">918</text>
+  <text x="234" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#FAFAFA">920</text>
   <text x="234" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">ROLLING 12 MONTHS</text>
   <text x="234" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">ACTIVE REPOS (1Y): 19</text>
 
