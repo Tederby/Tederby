@@ -1,0 +1,11 @@
+# Local agent context (intentionally untracked)
+.agents/
+
+# Runtime / local environment
+node_modules/
+.env
+.env.*
+
+# OS metadata
+.DS_Store
+Thumbs.db
