@@ -34,23 +34,23 @@
 
   <!-- Column 01.A: Source Repositories -->
   <text x="24" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#71717A">01.A  SOURCE REPOS</text>
-  <text x="24" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#141413">18</text>
-  <text x="24" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">+1 FORK // 19 PUBLIC</text>
+  <text x="24" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#141413">19</text>
+  <text x="24" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">+1 FORK // 20 PUBLIC</text>
   <text x="24" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">STARS EARNED: 7</text>
 
   <!-- Column 01.B: Activity / Contributions -->
-  <text x="234" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#71717A">01.B  ACTIVE REPOS</text>
-  <text x="234" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#141413">18</text>
-  <text x="234" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">UPDATED IN LAST 12M</text>
-  <text x="234" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">TOTAL PUBLIC: 19</text>
+  <text x="234" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#71717A">01.B  CONTRIBUTIONS</text>
+  <text x="234" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#141413">918</text>
+  <text x="234" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">ROLLING 12 MONTHS</text>
+  <text x="234" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#71717A">ACTIVE REPOS (1Y): 19</text>
 
   <!-- Column 01.C: Language Proportion -->
   <text x="444" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#71717A">01.C  LANGUAGE PROPORTION</text>
   <text x="816" y="60" text-anchor="end" class="mono" font-size="10" letter-spacing="1.0" fill="#71717A">BY BYTES</text>
   <text x="444" y="88" text-anchor="start" class="sans" font-size="11.5" font-weight="600" fill="#141413">JavaScript</text>
-  <text x="816" y="88" text-anchor="end" class="mono" font-size="10.5" fill="#71717A">72.4%</text>
+  <text x="816" y="88" text-anchor="end" class="mono" font-size="10.5" fill="#71717A">72.6%</text>
   <rect x="444" y="94" width="372" height="6" rx="0" ry="0" fill="#E4E4E7" />
-  <rect class="draw-bar" x="444" y="94" width="269" height="6" rx="0" ry="0" fill="#0047AB" />
+  <rect class="draw-bar" x="444" y="94" width="270" height="6" rx="0" ry="0" fill="#0047AB" />
   <text x="444" y="118" text-anchor="start" class="sans" font-size="11.5" font-weight="600" fill="#141413">C++</text>
   <text x="816" y="118" text-anchor="end" class="mono" font-size="10.5" fill="#71717A">9.9%</text>
   <rect x="444" y="124" width="372" height="6" rx="0" ry="0" fill="#E4E4E7" />
