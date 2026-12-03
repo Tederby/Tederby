@@ -39,28 +39,28 @@
   <text x="24" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">STARS EARNED: 7</text>
 
   <!-- Column 01.B: Activity / Contributions -->
-  <text x="234" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#8E8E93">01.B  ACTIVE REPOS</text>
-  <text x="234" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#FAFAFA">19</text>
-  <text x="234" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">UPDATED IN LAST 12M</text>
-  <text x="234" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">TOTAL PUBLIC: 20</text>
+  <text x="234" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#8E8E93">01.B  CONTRIBUTIONS</text>
+  <text x="234" y="136" text-anchor="start" class="sans" font-size="56" font-weight="700" letter-spacing="-2" fill="#FAFAFA">918</text>
+  <text x="234" y="170" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">ROLLING 12 MONTHS</text>
+  <text x="234" y="188" text-anchor="start" class="mono" font-size="10" letter-spacing="0.8" fill="#8E8E93">ACTIVE REPOS (1Y): 19</text>
 
   <!-- Column 01.C: Language Proportion -->
   <text x="444" y="60" text-anchor="start" class="mono" font-size="10" letter-spacing="1.2" fill="#8E8E93">01.C  LANGUAGE PROPORTION</text>
-  <text x="816" y="60" text-anchor="end" class="mono" font-size="10" letter-spacing="1.0" fill="#8E8E93">BY REPOS</text>
+  <text x="816" y="60" text-anchor="end" class="mono" font-size="10" letter-spacing="1.0" fill="#8E8E93">BY BYTES</text>
   <text x="444" y="88" text-anchor="start" class="sans" font-size="11.5" font-weight="600" fill="#FAFAFA">JavaScript</text>
-  <text x="816" y="88" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">61.1%</text>
+  <text x="816" y="88" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">72.6%</text>
   <rect x="444" y="94" width="372" height="6" rx="0" ry="0" fill="#222225" />
-  <rect class="draw-bar" x="444" y="94" width="227" height="6" rx="0" ry="0" fill="#0047AB" />
+  <rect class="draw-bar" x="444" y="94" width="270" height="6" rx="0" ry="0" fill="#0047AB" />
   <text x="444" y="118" text-anchor="start" class="sans" font-size="11.5" font-weight="600" fill="#FAFAFA">C++</text>
-  <text x="816" y="118" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">11.1%</text>
+  <text x="816" y="118" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">9.9%</text>
   <rect x="444" y="124" width="372" height="6" rx="0" ry="0" fill="#222225" />
-  <rect class="draw-bar" x="444" y="124" width="41" height="6" rx="0" ry="0" fill="#E4E4E7" />
+  <rect class="draw-bar" x="444" y="124" width="37" height="6" rx="0" ry="0" fill="#E4E4E7" />
   <text x="444" y="148" text-anchor="start" class="sans" font-size="11.5" font-weight="600" fill="#FAFAFA">TypeScript</text>
-  <text x="816" y="148" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">11.1%</text>
+  <text x="816" y="148" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">4.7%</text>
   <rect x="444" y="154" width="372" height="6" rx="0" ry="0" fill="#222225" />
-  <rect class="draw-bar" x="444" y="154" width="41" height="6" rx="0" ry="0" fill="#71717A" />
+  <rect class="draw-bar" x="444" y="154" width="17" height="6" rx="0" ry="0" fill="#71717A" />
   <text x="444" y="178" text-anchor="start" class="sans" font-size="11.5" font-weight="600" fill="#FAFAFA">PHP</text>
-  <text x="816" y="178" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">5.6%</text>
+  <text x="816" y="178" text-anchor="end" class="mono" font-size="10.5" fill="#8E8E93">4.2%</text>
   <rect x="444" y="184" width="372" height="6" rx="0" ry="0" fill="#222225" />
-  <rect class="draw-bar" x="444" y="184" width="21" height="6" rx="0" ry="0" fill="#52525B" />
+  <rect class="draw-bar" x="444" y="184" width="16" height="6" rx="0" ry="0" fill="#52525B" />
 </svg>
