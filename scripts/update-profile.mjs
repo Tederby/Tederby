@@ -15,6 +15,32 @@ const CONFIG = {
   youtubeMaxItems: 4,
   timezoneOffsetHours: 7, // Asia/Jakarta (UTC+7 / WIB)
   accentColor: '#0047AB', // Swiss Cobalt Blue
+  endpoints: [
+    {
+      index: '03.01',
+      fileKey: 'endpoint-01',
+      channel: 'LYRIC ARCHIVE',
+      displayUrl: 'github.com/Tederby/Record-of-Echoes',
+      url: 'https://github.com/Tederby/Record-of-Echoes',
+      alt: '03.01 — Lyric Archive: Record-of-Echoes',
+    },
+    {
+      index: '03.02',
+      fileKey: 'endpoint-02',
+      channel: 'TRANSLATIONS',
+      displayUrl: 'youtube.com/@TederbyKazuhiko',
+      url: 'https://www.youtube.com/@TederbyKazuhiko',
+      alt: '03.02 — Translations: YouTube @TederbyKazuhiko',
+    },
+    {
+      index: '03.03',
+      fileKey: 'endpoint-03',
+      channel: 'X / TWITTER',
+      displayUrl: 'x.com/tederby18',
+      url: 'https://x.com/tederby18',
+      alt: '03.03 — X / Twitter: @tederby18',
+    },
+  ],
 };
 
 const THEMES = {
@@ -54,6 +80,10 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
+function escapeHtmlAttr(value) {
+  return escapeXml(value);
+}
+
 function decodeXmlEntities(value) {
   return String(value)
     .replace(/&amp;/g, '&')
@@ -65,11 +95,36 @@ function decodeXmlEntities(value) {
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
 }
 
-function escapeMarkdownCell(value) {
-  return String(value)
-    .replace(/\r?\n/g, ' ')
-    .replace(/\|/g, '\\|')
-    .trim();
+function charVisualWeight(ch) {
+  const code = ch.codePointAt(0) || 0;
+  // Wide CJK, full-width punctuation, and brackets
+  if (
+    (code >= 0x1100 && code <= 0x115f) ||
+    (code >= 0x2e80 && code <= 0xa4cf) ||
+    (code >= 0xac00 && code <= 0xd7a3) ||
+    (code >= 0xf900 && code <= 0xfaff) ||
+    (code >= 0xfe10 && code <= 0xfe6f) ||
+    (code >= 0xff00 && code <= 0xff60) ||
+    (code >= 0xffe0 && code <= 0xffe6)
+  ) {
+    return 1.8;
+  }
+  return 1.0;
+}
+
+function truncateVisual(value, maxUnits = 70) {
+  const clean = String(value).replace(/\s+/g, ' ').trim();
+  let weight = 0;
+  let result = '';
+  for (const ch of clean) {
+    const w = charVisualWeight(ch);
+    if (weight + w > maxUnits) {
+      return `${result.trimEnd()}…`;
+    }
+    weight += w;
+    result += ch;
+  }
+  return clean;
 }
 
 function formatWibTimestamp(date = new Date()) {
@@ -405,27 +460,192 @@ ${languageRows}
 `;
 }
 
-function buildYouTubeMarkdownTable(releases) {
-  if (!releases || releases.length === 0) {
-    return [
-      '| Index | Release | Date | Link |',
-      '| :--- | :--- | :--- | :--- |',
-      `| \`02.01\` | Feed unavailable during last sync | \`—\` | [Channel →](https://www.youtube.com/${CONFIG.youtubeHandle}) |`,
-    ].join('\n');
-  }
+function renderLinguisticHeaderSvg(themeName) {
+  const t = THEMES[themeName];
 
-  const rows = releases.map((item, idx) => {
-    const code = `02.${String(idx + 1).padStart(2, '0')}`;
-    const safeTitle = escapeMarkdownCell(item.title);
-    const safeDate = escapeMarkdownCell(item.date);
-    return `| \`${code}\` | ${safeTitle} | \`${safeDate}\` | [Watch →](${item.url}) |`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="84" viewBox="0 0 840 84" role="img" aria-label="02 — Linguistic Output Header">
+  <title>02 — Linguistic Output</title>
+  <style>
+    .draw-x {
+      transform-origin: 0px center;
+      animation: drawX 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes drawX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .sans { font-family: ${FONT_SANS}; }
+    .mono { font-family: ${FONT_MONO}; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="83" rx="0" ry="0" fill="${t.bg}" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  <line class="draw-x" x1="0" y1="36.5" x2="840" y2="36.5" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+
+  <rect x="24" y="10" width="28" height="16" rx="0" ry="0" fill="${t.accent}" />
+  <text x="38" y="21.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="${t.accentText}">02</text>
+  <text x="64" y="22" text-anchor="start" class="mono" font-size="10.5" letter-spacing="1.2" fill="${t.muted}">LINGUISTIC OUTPUT</text>
+  <text x="580" y="22" text-anchor="start" class="mono" font-size="10.5" letter-spacing="0.8" fill="${t.muted}">YOUTUBE RSS // @TEDERBYKAZUHIKO</text>
+
+  <text x="24" y="64" text-anchor="start" class="sans" font-size="12.5" fill="${t.secondary}">Self-taught in Japanese since 2018. Translating, timing, and archiving Vocaloid, SynthV &amp; J-Pop lyrics (JP → ID/EN).</text>
+</svg>
+`;
+}
+
+function renderYouTubeRowSvg(themeName, item, idx) {
+  const t = THEMES[themeName];
+  const code = `02.${String(idx + 1).padStart(2, '0')}`;
+  const isLatest = idx === 0;
+  const safeTitle = escapeXml(truncateVisual(item.title, 70));
+  const safeDate = escapeXml(item.date);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="44" viewBox="0 0 840 44" role="img" aria-label="${escapeXml(code)} — ${safeTitle}">
+  <title>${escapeXml(code)} — ${safeTitle}</title>
+  <style>
+    .sans { font-family: ${FONT_SANS}; }
+    .mono { font-family: ${FONT_MONO}; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="43" rx="0" ry="0" fill="${t.bg}" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  ${isLatest ? `<rect x="0.5" y="0.5" width="3" height="43" rx="0" ry="0" fill="${t.accent}" shape-rendering="crispEdges" />` : ''}
+
+  <!-- Exposed Hairline Column Dividers -->
+  <line x1="90.5" y1="0" x2="90.5" y2="44" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  <line x1="636.5" y1="0" x2="636.5" y2="44" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  <line x1="744.5" y1="0" x2="744.5" y2="44" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+
+  <!-- Cell 1: Index -->
+  <text x="24" y="26" text-anchor="start" class="mono" font-size="11" font-weight="700" letter-spacing="0.6" fill="${isLatest ? t.ink : t.muted}">${escapeXml(code)}</text>
+
+  <!-- Cell 2: Release Title -->
+  <text x="108" y="26" text-anchor="start" class="sans" font-size="12.5" font-weight="600" fill="${t.ink}">${safeTitle}</text>
+
+  <!-- Cell 3: Release Date -->
+  <text x="654" y="26" text-anchor="start" class="mono" font-size="11" fill="${t.muted}">${safeDate}</text>
+
+  <!-- Cell 4: Action -->
+  <text x="762" y="26" text-anchor="start" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="${t.ink}">WATCH →</text>
+</svg>
+`;
+}
+
+function renderEndpointsHeaderSvg(themeName) {
+  const t = THEMES[themeName];
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="36" viewBox="0 0 840 36" role="img" aria-label="03 — Endpoints Header">
+  <title>03 — Endpoints</title>
+  <style>
+    .mono { font-family: ${FONT_MONO}; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="35" rx="0" ry="0" fill="${t.bg}" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  <rect x="24" y="10" width="28" height="16" rx="0" ry="0" fill="${t.accent}" />
+  <text x="38" y="21.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="${t.accentText}">03</text>
+  <text x="64" y="22" text-anchor="start" class="mono" font-size="10.5" letter-spacing="1.2" fill="${t.muted}">ENDPOINTS</text>
+  <text x="580" y="22" text-anchor="start" class="mono" font-size="10.5" letter-spacing="0.8" fill="${t.muted}">ARCHIVE / VIDEO / SOCIAL</text>
+</svg>
+`;
+}
+
+function renderEndpointRowSvg(themeName, endpoint, idx) {
+  const t = THEMES[themeName];
+  const isPrimary = idx === 0;
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="44" viewBox="0 0 840 44" role="img" aria-label="${escapeXml(endpoint.alt)}">
+  <title>${escapeXml(endpoint.alt)}</title>
+  <style>
+    .sans { font-family: ${FONT_SANS}; }
+    .mono { font-family: ${FONT_MONO}; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="43" rx="0" ry="0" fill="${t.bg}" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  ${isPrimary ? `<rect x="0.5" y="0.5" width="3" height="43" rx="0" ry="0" fill="${t.accent}" shape-rendering="crispEdges" />` : ''}
+
+  <!-- Exposed Hairline Column Dividers (Aligned with Module 02 at x=90.5 and x=744.5) -->
+  <line x1="90.5" y1="0" x2="90.5" y2="44" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  <line x1="270.5" y1="0" x2="270.5" y2="44" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+  <line x1="744.5" y1="0" x2="744.5" y2="44" stroke="${t.grid}" stroke-width="1" shape-rendering="crispEdges" />
+
+  <!-- Cell 1: Index -->
+  <text x="24" y="26" text-anchor="start" class="mono" font-size="11" font-weight="700" letter-spacing="0.6" fill="${isPrimary ? t.ink : t.muted}">${escapeXml(endpoint.index)}</text>
+
+  <!-- Cell 2: Channel -->
+  <text x="108" y="26" text-anchor="start" class="sans" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="${t.ink}">${escapeXml(endpoint.channel)}</text>
+
+  <!-- Cell 3: Destination -->
+  <text x="288" y="26" text-anchor="start" class="mono" font-size="11.5" fill="${t.secondary}">${escapeXml(endpoint.displayUrl)}</text>
+
+  <!-- Cell 4: Action -->
+  <text x="762" y="26" text-anchor="start" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="${t.ink}">OPEN →</text>
+</svg>
+`;
+}
+
+function buildLinkedPictureHtml({ href, fileKey, alt }) {
+  return [
+    `<a href="${escapeHtmlAttr(href)}">`,
+    '  <picture>',
+    `    <source media="(prefers-color-scheme: dark)" srcset="./assets/${fileKey}-dark.svg">`,
+    `    <source media="(prefers-color-scheme: light)" srcset="./assets/${fileKey}-light.svg">`,
+    `    <img alt="${escapeHtmlAttr(alt)}" src="./assets/${fileKey}-light.svg" width="100%">`,
+    '  </picture>',
+    '</a>',
+  ].join('\n');
+}
+
+function buildYouTubeHtmlBlock(releases) {
+  const headerBlock = [
+    '<picture>',
+    '  <source media="(prefers-color-scheme: dark)" srcset="./assets/linguistic-header-dark.svg">',
+    '  <source media="(prefers-color-scheme: light)" srcset="./assets/linguistic-header-light.svg">',
+    '  <img alt="02 — Linguistic Output" src="./assets/linguistic-header-light.svg" width="100%">',
+    '</picture>',
+  ].join('\n');
+
+  const items =
+    releases && releases.length > 0
+      ? releases
+      : [
+          {
+            title: 'Feed unavailable during last sync — Open @TederbyKazuhiko',
+            date: '—',
+            url: `https://www.youtube.com/${CONFIG.youtubeHandle}`,
+          },
+        ];
+
+  const rows = items.map((item, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    return buildLinkedPictureHtml({
+      href: item.url,
+      fileKey: `youtube-${num}`,
+      alt: `02.${num} — ${item.title} (${item.date})`,
+    });
   });
 
-  return [
-    '| Index | Release | Date | Link |',
-    '| :--- | :--- | :--- | :--- |',
-    ...rows,
+  return [headerBlock, ...rows].join('\n');
+}
+
+function buildEndpointsHtmlBlock() {
+  const headerBlock = [
+    '<picture>',
+    '  <source media="(prefers-color-scheme: dark)" srcset="./assets/endpoints-header-dark.svg">',
+    '  <source media="(prefers-color-scheme: light)" srcset="./assets/endpoints-header-light.svg">',
+    '  <img alt="03 — Endpoints" src="./assets/endpoints-header-light.svg" width="100%">',
+    '</picture>',
   ].join('\n');
+
+  const rows = CONFIG.endpoints.map((ep) =>
+    buildLinkedPictureHtml({
+      href: ep.url,
+      fileKey: ep.fileKey,
+      alt: ep.alt,
+    }),
+  );
+
+  return [headerBlock, ...rows].join('\n');
 }
 
 function replaceMarkerSection(content, markerName, newBlock) {
@@ -459,14 +679,20 @@ async function main() {
       activeRepos1Y: 18,
       contributions1Y: null,
       topLanguages: [
-        { name: 'JavaScript', percent: 45.0 },
-        { name: 'TypeScript', percent: 25.0 },
-        { name: 'C++', percent: 20.0 },
-        { name: 'Python', percent: 10.0 },
+        { name: 'JavaScript', percent: 72.4 },
+        { name: 'C++', percent: 9.9 },
+        { name: 'TypeScript', percent: 4.7 },
+        { name: 'PHP', percent: 4.2 },
       ],
       languageUnit: 'BYTES',
     };
-    releases = [];
+    releases = [
+      {
+        title: 'Dry-run sample release | Subtitle Indonesia',
+        date: '2026-08-10',
+        url: `https://www.youtube.com/${CONFIG.youtubeHandle}`,
+      },
+    ];
   } else {
     telemetry = await fetchGitHubTelemetry();
     try {
@@ -478,18 +704,55 @@ async function main() {
   }
 
   await fs.mkdir(ASSETS_DIR, { recursive: true });
-  await Promise.all([
+
+  const writes = [
     fs.writeFile(path.join(ASSETS_DIR, 'header-light.svg'), renderHeaderSvg('light', syncTimestamp), 'utf8'),
     fs.writeFile(path.join(ASSETS_DIR, 'header-dark.svg'), renderHeaderSvg('dark', syncTimestamp), 'utf8'),
     fs.writeFile(path.join(ASSETS_DIR, 'telemetry-light.svg'), renderTelemetrySvg('light', telemetry), 'utf8'),
     fs.writeFile(path.join(ASSETS_DIR, 'telemetry-dark.svg'), renderTelemetrySvg('dark', telemetry), 'utf8'),
-  ]);
+    fs.writeFile(path.join(ASSETS_DIR, 'linguistic-header-light.svg'), renderLinguisticHeaderSvg('light'), 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'linguistic-header-dark.svg'), renderLinguisticHeaderSvg('dark'), 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'endpoints-header-light.svg'), renderEndpointsHeaderSvg('light'), 'utf8'),
+    fs.writeFile(path.join(ASSETS_DIR, 'endpoints-header-dark.svg'), renderEndpointsHeaderSvg('dark'), 'utf8'),
+  ];
+
+  for (let i = 0; i < CONFIG.endpoints.length; i += 1) {
+    const ep = CONFIG.endpoints[i];
+    writes.push(
+      fs.writeFile(path.join(ASSETS_DIR, `${ep.fileKey}-light.svg`), renderEndpointRowSvg('light', ep, i), 'utf8'),
+      fs.writeFile(path.join(ASSETS_DIR, `${ep.fileKey}-dark.svg`), renderEndpointRowSvg('dark', ep, i), 'utf8'),
+    );
+  }
 
   if (releases !== null) {
-    const readme = await fs.readFile(README_PATH, 'utf8');
-    const updatedReadme = replaceMarkerSection(readme, 'YOUTUBE', buildYouTubeMarkdownTable(releases));
-    await fs.writeFile(README_PATH, updatedReadme, 'utf8');
+    const items =
+      releases.length > 0
+        ? releases
+        : [
+            {
+              title: 'Feed unavailable during last sync — Open @TederbyKazuhiko',
+              date: '—',
+              url: `https://www.youtube.com/${CONFIG.youtubeHandle}`,
+            },
+          ];
+
+    for (let i = 0; i < items.length; i += 1) {
+      const num = String(i + 1).padStart(2, '0');
+      writes.push(
+        fs.writeFile(path.join(ASSETS_DIR, `youtube-${num}-light.svg`), renderYouTubeRowSvg('light', items[i], i), 'utf8'),
+        fs.writeFile(path.join(ASSETS_DIR, `youtube-${num}-dark.svg`), renderYouTubeRowSvg('dark', items[i], i), 'utf8'),
+      );
+    }
   }
+
+  await Promise.all(writes);
+
+  let readme = await fs.readFile(README_PATH, 'utf8');
+  if (releases !== null) {
+    readme = replaceMarkerSection(readme, 'YOUTUBE', buildYouTubeHtmlBlock(releases));
+  }
+  readme = replaceMarkerSection(readme, 'ENDPOINTS', buildEndpointsHtmlBlock());
+  await fs.writeFile(README_PATH, readme, 'utf8');
 
   console.log(
     `Updated profile assets (${syncTimestamp}) — repos: ${telemetry.sourceRepoCount} source / ${telemetry.totalRepoCount} total, languages: ${telemetry.topLanguages.map((l) => `${l.name} ${l.percent}%`).join(', ')}, youtube entries: ${releases ? releases.length : 'preserved'}`,

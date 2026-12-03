@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="44" viewBox="0 0 840 44" role="img" aria-label="03.02 — Translations: YouTube @TederbyKazuhiko">
+  <title>03.02 — Translations: YouTube @TederbyKazuhiko</title>
+  <style>
+    .sans { font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="43" rx="0" ry="0" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1" shape-rendering="crispEdges" />
+  
+
+  <!-- Exposed Hairline Column Dividers (Aligned with Module 02 at x=90.5 and x=744.5) -->
+  <line x1="90.5" y1="0" x2="90.5" y2="44" stroke="#D4D4D8" stroke-width="1" shape-rendering="crispEdges" />
+  <line x1="270.5" y1="0" x2="270.5" y2="44" stroke="#D4D4D8" stroke-width="1" shape-rendering="crispEdges" />
+  <line x1="744.5" y1="0" x2="744.5" y2="44" stroke="#D4D4D8" stroke-width="1" shape-rendering="crispEdges" />
+
+  <!-- Cell 1: Index -->
+  <text x="24" y="26" text-anchor="start" class="mono" font-size="11" font-weight="700" letter-spacing="0.6" fill="#71717A">03.02</text>
+
+  <!-- Cell 2: Channel -->
+  <text x="108" y="26" text-anchor="start" class="sans" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="#141413">TRANSLATIONS</text>
+
+  <!-- Cell 3: Destination -->
+  <text x="288" y="26" text-anchor="start" class="mono" font-size="11.5" fill="#3F3F46">youtube.com/@TederbyKazuhiko</text>
+
+  <!-- Cell 4: Action -->
+  <text x="762" y="26" text-anchor="start" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#141413">OPEN →</text>
+</svg>
