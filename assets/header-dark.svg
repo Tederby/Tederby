@@ -35,7 +35,7 @@
 
   <!-- Sync Indicator (Aligned to Right Column Grid Axis x=580) -->
   <rect x="580" y="15" width="6" height="6" rx="0" ry="0" fill="#0047AB" />
-  <text x="594" y="22" text-anchor="start" class="mono" font-size="10.5" letter-spacing="0.6" fill="#8E8E93">SYNC 2026-12-07 14:20 WIB</text>
+  <text x="594" y="22" text-anchor="start" class="mono" font-size="10.5" letter-spacing="0.6" fill="#8E8E93">SYNC 2026-12-08 17:30 WIB</text>
 
   <!-- Vertical Structural Divider (66.7% / 33.3%) -->
   <line x1="560.5" y1="36" x2="560.5" y2="276" stroke="#27272A" stroke-width="1" shape-rendering="crispEdges" />
